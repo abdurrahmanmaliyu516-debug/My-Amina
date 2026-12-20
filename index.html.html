@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdurrahman Aliyu Muhammad | Web Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --blue: #38bdf8;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #080d18f5;
+    border-bottom: 1px solid #26364f;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span, h1 span, h2 span, footer span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 88vh;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: radial-gradient(circle at 80% 40%, #102c4c, transparent 40%);
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slideUp 1s ease;
+}
+
+.welcome, .section-tag {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.typing {
+    color: var(--blue);
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 550px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--blue);
+    color: #06111e;
+}
+
+.secondary {
+    color: var(--blue);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #38bdf833;
+}
+
+.socials {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-card {
+    width: 310px;
+    padding: 35px 25px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #26364f;
+    border-radius: 20px;
+    box-shadow: 0 0 50px #38bdf81a;
+    animation: float 4s infinite ease-in-out;
+}
+
+.profile-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--blue);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    font-size: 50px;
+    font-weight: 800;
+    color: var(--blue);
+    background: #172b42;
+}
+
+.hero-card h3 {
+    font-size: 16px;
+}
+
+.hero-card p {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.status span {
+    display: inline-block;
+    background: #22c55e;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+section:not(.hero) {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 36px;
+    margin: 12px 0 35px;
+}
+
+.about-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid #26364f;
+    border-radius: 15px;
+    color: var(--muted);
+    text-align: left;
+}
+
+.about-box p + p {
+    margin-top: 15px;
+}
+
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill, .project-card {
+    padding: 28px 20px;
+    background: var(--card);
+    border: 1px solid #26364f;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.skill:hover, .project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.skill p, .project-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.project-image {
+    height: 130px;
+    background: #172b42;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.project-card span {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.contact > p:not(.section-tag) {
+    color: var(--muted);
+}
+
+form {
+    max-width: 550px;
+    margin: 35px auto 0;
+    display: grid;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid #26364f;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--blue);
+}
+
+textarea {
+    resize: vertical;
+}
+
+#formStatus {
+    margin-top: 15px;
+    color: var(--blue);
+}
+
+footer {
+    padding: 25px 10%;
+    text-align: center;
+    border-top: 1px solid #26364f;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .buttons, .socials {
+        justify-content: center;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #111a2b;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    section:not(.hero) {
+        padding: 65px 6%;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 310px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="logo">A<span>.</span>M</a>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>Hi, I'm <span>Abdurrahman</span></h1>
+
+        <h2>I'm a <span class="typing" id="typing">Web Developer</span></h2>
+
+        <p class="intro">
+            I create modern, beautiful and responsive websites.
+            I enjoy turning creative ideas into digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">View My Work</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+
+        <div class="socials">
+            <a href="https://github.com/" target="_blank">GitHub ↗</a>
+            <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="profile-circle">AM</div>
+        <h3>Abdurrahman Aliyu Muhammad</h3>
+        <p>WEB DEVELOPER</p>
+        <div class="status"><span></span> Learning & Creating</div>
+    </div>
+
+</section>
+
+<section id="about">
+    <p class="section-tag">GET TO KNOW ME</p>
+    <h2>About <span>Me</span></h2>
+
+    <div class="about-box">
+        <p>
+            My name is Abdurrahman Aliyu Muhammad.
+            I am an aspiring Web Developer passionate about
+            technology, creativity and building useful digital experiences.
+        </p>
+
+        <p>
+            I am developing my skills in HTML, CSS and JavaScript
+            while working on projects that help me grow as a developer.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <p class="section-tag">WHAT I AM LEARNING</p>
+    <h2>My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+        <div class="skill">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Building website structures.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Designing beautiful interfaces.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Adding interaction and functionality.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">💻</div>
+            <h3>VS Code</h3>
+            <p>Writing and organizing code.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <p class="section-tag">SOME OF MY WORK</p>
+    <h2>My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-image">💻</div>
+            <h3>School Portal</h3>
+            <p>A school portal concept for managing students and academic activities.</p>
+            <span>HTML • CSS • JavaScript</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">❤️</div>
+            <h3>Love Website</h3>
+            <p>A creative personal website with messages and special memories.</p>
+            <span>HTML • CSS • JavaScript</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">🚀</div>
+            <h3>My Portfolio</h3>
+            <p>My personal website to showcase my skills and development journey.</p>
+            <span>HTML • CSS • JavaScript</span>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <p class="section-tag">LET'S CONNECT</p>
+    <h2>Contact <span>Me</span></h2>
+    <p>Have a question or project idea? Send me a message.</p>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="btn primary">Send Message</button>
+    </form>
+
+    <p id="formStatus"></p>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="year"></span> Abdurrahman Aliyu Muhammad.</p>
+    <p>Designed with passion. <span>♥</span></p>
+</footer>
+
+<script>
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+document.querySelectorAll("#nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+    });
+});
+
+// Typing animation
+const words = [
+    "Web Developer",
+    "Creative Designer",
+    "Tech Enthusiast"
+];
+
+let wordIndex = 0;
+let letterIndex = 0;
+let deleting = false;
+
+const typing = document.getElementById("typing");
+
+function typeEffect() {
+    const word = words[wordIndex];
+
+    if (deleting) {
+        letterIndex--;
+    } else {
+        letterIndex++;
+    }
+
+    typing.textContent = word.substring(0, letterIndex);
+
+    let speed = deleting ? 60 : 110;
+
+    if (!deleting && letterIndex === word.length) {
+        deleting = true;
+        speed = 1500;
+    } else if (deleting && letterIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// Current year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Contact form: opens the visitor's email application
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) return;
+
+    // Replace with your actual email address
+    const myEmail = "YOUR_EMAIL@example.com";
+
+    const subject = encodeURIComponent("Portfolio message from " + name);
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    document.getElementById("formStatus").textContent =
+        "Opening your email application...";
+
+    window.location.href =
+        "mailto:" + myEmail + "?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
